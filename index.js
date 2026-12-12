@@ -22,7 +22,7 @@ import welcomeEvent from './lib/events/welcome.js'
 import { detectParticipants, detectGroup, detectStub } from './lib/events/detect.js'
 import { antideleteEvent } from './lib/events/antidelete.js'
 
-const express = require('express');
+import express from 'express';
 const app = express();
 
 const coloresBanner = ['#FCD116', '#2F6FDE', '#CE1126']
