@@ -7,11 +7,10 @@ number: ''
 },
 // Un solo owner: { name, number }  |  Varios: [{ name, number }, ...]
 // Opcional: lid: '...' si el bot no te reconoce como owner (el número de .lid; el bot intenta averiguarlo solo al conectarse)
-owner: {
-name: '𝓔𝓭𝔀𝓲𝓷 👑',
-number: '',
-lid: '...' // Opcional
-},
+owner:
+[{name:'𝓔𝓭𝔀𝓲𝓷 👑',number:'525651764164',
+lid:'122132377923703'}],
+
 prefixes: ['.', '!', '#', '/', '?', '*']
 }
 
@@ -66,13 +65,13 @@ grupo && `ᯓ 𝐆𝐫𝐮𝐩𝐨: ${grupo}`,
 usuario && `ᯓ 𝐏𝐞𝐝𝐢𝐝𝐨 𝐩𝐨𝐫: ${usuario}`,
 (grupo || usuario) && '',
 `ᯓ 𝐁𝐨𝐭: ${global.config.bot.name}`,
-`ᯓ 𝐎𝐰𝐧𝐞𝐫: ${[].concat(global.config.owner)[0].name}`
+`ᯓ 𝐎𝐰𝐧𝐞𝐫: ${[525651764164].concat(global.config.owner)[0].name}`
 ].filter(l => typeof l === 'string').join('\n'),
 author: ''
 }
 
 // --- ALIAS GLOBALES
-global.owner = [].concat(global.config.owner).map(o => o.number)
+global.owner = [525651764164].concat(global.config.owner).map(o => o.number)
 global.botName = global.config.bot.name
 global.packname = global.sticker.packname
 global.author = global.sticker.author
