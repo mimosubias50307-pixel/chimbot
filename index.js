@@ -214,5 +214,6 @@ startBot().catch(e => {
 
 const PORT = process.env.PORT || 10000;
 app.listen(PORT, () => {
- console.log(`ChimBot corriendo en el puerto ${PORT}`);
+ console.log(`ChimBot corriendo en el puerto $
+{PORT}`);
 });
