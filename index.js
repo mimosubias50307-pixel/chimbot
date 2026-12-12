@@ -22,6 +22,9 @@ import welcomeEvent from './lib/events/welcome.js'
 import { detectParticipants, detectGroup, detectStub } from './lib/events/detect.js'
 import { antideleteEvent } from './lib/events/antidelete.js'
 
+const express = require('express');
+const app = express();
+
 const coloresBanner = ['#FCD116', '#2F6FDE', '#CE1126']
 const anchoConsola = process.stdout.columns || 80
 const { string: banner } = cfonts.render('ChimBot', {
@@ -208,3 +211,8 @@ startBot().catch(e => {
   console.error(e)
   process.exit(1)
 })
+
+const PORT = process.env.PORT || 10000;
+app.listen(PORT, () => {
+  console.log(ChimBot corriendo en el puerto ${PORT});
+});
