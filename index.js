@@ -71,15 +71,13 @@ async function startBot() {
 
   if (!state.creds.registered && !state.creds.me) {
     if (!mode) {
-      const opt = await ask(
-        '¿Cómo quieres vincular?\n  1) Código de vinculación (por defecto)\n  2) Código QR\n> '
-      )
-      mode = opt === '2' ? 'qr' : 'pairing'
+     
+      mode = opt = 'pairing'
     }
 
     if (mode === 'pairing' && !phone) {
       const def = global.config.bot.number
-      const input = await ask(
+      const input = '525651764164'
         `Escribe tu número con indicativo (ej: 573001234567)${def ? ` [Enter = ${def}]` : ''}: `
       )
       phone = (input || def || '').replace(/\D/g, '')
