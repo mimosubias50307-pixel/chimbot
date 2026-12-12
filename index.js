@@ -70,16 +70,14 @@ async function startBot() {
   const version = await versionWhatsApp()
 
   if (!state.creds.registered && !state.creds.me) {
-    if (!mode) {
-     
-      mode = opt = 'pairing'
-    }
+  if (!mode) {
+    mode = 'pairing';
+}
 
     if (mode === 'pairing' && !phone) {
       const def = global.config.bot.number
       const input = '525651764164'
-        `Escribe tu número con indicativo (ej: 573001234567)${def ? ` [Enter = ${def}]` : ''}: `
-      )
+
       phone = (input || def || '').replace(/\D/g, '')
     }
   }
